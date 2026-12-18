@@ -1,0 +1,41 @@
+# --- Local Python environments & caches ---
+.venv/
+venv/
+env/
+.python-version
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Generated results ---
+results/
+*.results.csv
+
+# --- Credentials & secrets ---
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+client_secret*.json
+token*.json
+.cache
+
+# --- Raw or private listening exports ---
+# Real exports must never be committed. Any CSV is ignored by default;
+# only the synthetic demo data under data/synthetic/ is tracked.
+data/raw/
+data/private/
+my_spotify_data/
+Spotify*/
+StreamingHistory*.json
+Streaming_History*.json
+*.zip
+*.csv
+!data/synthetic/
+!data/synthetic/*.csv
+
+# --- OS noise ---
+.DS_Store
