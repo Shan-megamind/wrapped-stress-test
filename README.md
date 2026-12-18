@@ -5,6 +5,8 @@ how often does that artist finish the calendar year at #1?
 
 The repo includes a runnable Python 3.12 baseline, a ListenBrainz import smoke test, a full-year Last.fm 1K backtest for 2008, a "too early to tell" experiment, and a static dashboard that presents the results.
 
+[Try the live Wrapped Stress Test](https://wrapped-stress-test.vercel.app)
+
 ## Reproduce the demo
 
 ```sh
