@@ -33,6 +33,10 @@ Spotify*/
 StreamingHistory*.json
 Streaming_History*.json
 *.zip
+*.parquet
+*.parquet.part
+*.tar
+*.tar.zst
 *.csv
 !data/synthetic/
 !data/synthetic/*.csv
