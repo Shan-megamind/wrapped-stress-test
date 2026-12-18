@@ -210,3 +210,136 @@ In March, the baseline made 70 calls, and all 70 matched the winner computed fro
 - `.gitignore` excludes `data/raw/`, `data/private/`, `results/`, `*.parquet`
   and `*.tar`, so usernames, raw files and listener-level outputs stay
   untracked.
+
+---
+
+## First full-year backtest: Last.fm 1K, 2008
+
+### Data
+
+- **Source:** the *Last.fm 1K* listening dataset (Ò. Celma, 2010), collected
+  from the [Last.fm](https://www.last.fm) API (`user.getRecentTracks`).
+  It is archived on Zenodo as part of the "lastfm Music Recommendation Dataset":
+  <https://zenodo.org/records/6090214> (`lastfm-dataset-1K.tar.gz`).
+- **License:** non-commercial use only, distributed with Last.fm's permission
+  (see the dataset's `README.txt` and the [Last.fm API terms](https://www.last.fm/api/tos)).
+  The raw files must not be redistributed from this repo.
+- **Placement:** extract to `data/raw/lastfm-dataset-1K/`. The event file is
+  `userid-timestamp-artid-artname-traid-traname.tsv`: 2.5 GB, 19,150,868 lines,
+  MD5 `64747b21563e3d2aa95751e0ddc46b68` (checked against the dataset README).
+- **Format:** headerless TSV with
+  `userid, timestamp (ISO 8601 UTC, "Z"), artist MBID, artist name, track MBID, track name`.
+
+### Reproduce
+
+```sh
+# 1. convert 2008 plays to the baseline schema (stdlib only, ~30 s)
+python3.12 scripts/import_lastfm1k.py \
+  data/raw/lastfm-dataset-1K/userid-timestamp-artid-artname-traid-traname.tsv \
+  --year 2008 --output data/private/lastfm1k_2008.csv \
+  --summary results/lastfm1k_2008_import_summary.json
+
+# 2. monthly backtest with the unchanged baseline (~25 s, ~1.5 GB RAM)
+python3.12 monthly_leader.py data/private/lastfm1k_2008.csv \
+  --year 2008 --output results/lastfm1k_2008_monthly.csv
+
+# 3. March broken down by plays logged Jan 1 - Mar 31
+python3.12 scripts/month_breakdown.py data/private/lastfm1k_2008.csv \
+  --year 2008 --month 3 --output results/lastfm1k_2008_march_by_plays.csv
+
+python3.12 -m unittest -v
+```
+
+### Import rules (`scripts/import_lastfm1k.py`)
+
+- **Parsing:** lines are split on tabs only, with no CSV quoting, because track
+  names contain quotes. A line needs exactly 6 fields, a non-empty user ID and
+  a `YYYY-MM-DDTHH:MM:SSZ` timestamp. Otherwise it is skipped and counted.
+- **Year:** only plays whose UTC timestamp falls in `--year` are written.
+- **listener_id:** the dataset's own pseudonymous user ID (`user_000001` …).
+- **artist:** `mb:<artist MBID>` when the MBID field is a valid UUID. Otherwise
+  the fallback is `name:<artist name, casefolded, whitespace collapsed>`. Rows
+  with neither are skipped. Names are not matched to MBIDs, so an artist logged
+  sometimes with and sometimes without an MBID is split into two keys.
+- **Track fields:** ignored.
+
+### Data checks (2008)
+
+| check | value |
+|---|---|
+| lines read / skipped | 19,150,868 / **0** (all 6 fields, all timestamps valid, none without an artist) |
+| 2008 plays written | 5,929,147 (other years: 13,221,721, including one 2010 and one 2013 timestamp, both past the documented May 2009 cutoff) |
+| months with plays | **12 of 12** (429,809 in Feb to 530,230 in Oct) |
+| artist key | 96.68% MBID (5,732,538), 3.32% name fallback (196,609) |
+| fallback names that also appear with an MBID | 5 names, 150 rows (possible splits) |
+| listeners with 2008 plays | **834** |
+| …with plays in Q1 / Q4 / **both Q1 and Q4** | 640 / 721 / **563** |
+| listeners active in all 12 months | 361 (62 were active in only one month) |
+
+Sparse listeners stay in. Activity in both Q1 and Q4 is reported as a coverage
+check only and does not affect eligibility.
+
+### Results
+
+Year-end ties: **32** of the 834 listeners were tied for #1 and are excluded.
+Their 2008 play counts range from 2 to 5,684 (median 246). That leaves **802
+eligible listeners** in every month.
+
+| month | eligible | calls | correct | abstain (no plays / tie) | accuracy |
+|---|---|---|---|---|---|
+| 2008-01 | 802 | 514 | 142 | 288 (249 / 39) | 27.6% |
+| 2008-02 | 802 | 555 | 189 | 247 (214 / 33) | 34.1% |
+| 2008-03 | 802 | 601 | 265 | 201 (185 / 16) | 44.1% |
+| 2008-04 | 802 | 626 | 320 | 176 (158 / 18) | 51.1% |
+| 2008-05 | 802 | 651 | 375 | 151 (130 / 21) | 57.6% |
+| 2008-06 | 802 | 671 | 444 | 131 (111 / 20) | 66.2% |
+| 2008-07 | 802 | 697 | 486 | 105 (94 / 11) | 69.7% |
+| 2008-08 | 802 | 710 | 524 | 92 (75 / 17) | 73.8% |
+| 2008-09 | 802 | 735 | 576 | 67 (53 / 14) | 78.4% |
+| 2008-10 | 802 | 763 | 630 | 39 (33 / 6) | 82.6% |
+| 2008-11 | 802 | 776 | 701 | 26 (20 / 6) | 90.3% |
+| 2008-12 | 802 | 802 | 802 | 0 | 100.0% (by construction) |
+
+**March 2008:** 802 eligible listeners, 601 calls, 265 correct.
+Accuracy is 265/601 = **44.1%** and coverage (calls ÷ eligible) is
+601/802 = **74.9%**.
+
+March by plays logged January 1 through March 31. The bucket edges were fixed
+in advance at powers of ten:
+
+| plays through March | eligible | calls | correct | no plays | tie | accuracy | coverage |
+|---|---|---|---|---|---|---|---|
+| 0 | 185 | 0 | 0 | 185 | 0 | — (0/0) | 0.0% (0/185) |
+| 1–9 | 8 | 7 | 3 | 0 | 1 | 42.9% (3/7) | 87.5% (7/8) |
+| 10–99 | 39 | 34 | 14 | 0 | 5 | 41.2% (14/34) | 87.2% (34/39) |
+| 100–999 | 199 | 194 | 89 | 0 | 5 | 45.9% (89/194) | 97.5% (194/199) |
+| 1,000–9,999 | 357 | 352 | 153 | 0 | 5 | 43.5% (153/352) | 98.6% (352/357) |
+| 10,000+ | 14 | 14 | 6 | 0 | 0 | 42.9% (6/14) | 100.0% (14/14) |
+| **all eligible** | **802** | **601** | **265** | **185** | **16** | **44.1%** | **74.9%** |
+
+Accuracy stays at roughly 41–46% in every group that has calls, so listening
+volume through March barely changes how often the leader holds. Volume does
+change coverage: listeners with no plays yet are the main source of
+abstentions. Small groups (1–9 plays: 8 listeners; 10,000+: 14) are noisy.
+
+### Limitations
+
+- **One cohort of ~1,000 self-selected Last.fm users,** collected in 2009 and
+  skewed toward heavy, tech-savvy listeners. It is not representative of a
+  modern streaming audience.
+- **Scrobbles are not all listening.** Plays only appear when a player
+  submitted them. Gaps such as a listener with no plays before April can mean
+  they joined Last.fm later, stopped scrobbling, or switched devices, not that
+  they stopped listening. Nothing here can tell those apart.
+- **The 2008 calendar year is complete** in the file (the collection ran until
+  May 5, 2009), but each user's history covers only their own scrobbling
+  period.
+- **Artist identity:** 3.3% of rows lack an MBID and fall back to a normalized
+  name. Names are not reconciled with MBIDs. Each scrobble counts once, for the
+  single artist Last.fm recorded, so featured artists are not credited.
+- **December is 100% by construction,** because December's cumulative count is
+  the full year.
+- **Timestamps:** taken as given. The file has a few out-of-range ones (2010,
+  2013), but none affect 2008.
+- **Not tracked by Git:** the raw dataset (`data/raw/`), the converted
+  listener-level CSV (`data/private/`) and all outputs (`results/`).

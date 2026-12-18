@@ -37,6 +37,8 @@ Streaming_History*.json
 *.parquet.part
 *.tar
 *.tar.zst
+*.tar.gz
+*.tsv
 *.csv
 !data/synthetic/
 !data/synthetic/*.csv
