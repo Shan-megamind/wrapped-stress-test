@@ -3,7 +3,7 @@
 **Question:** if we pick a listener's leading artist at the end of each month,
 how often does that artist finish the calendar year at #1?
 
-The repo includes a runnable Python 3.12 baseline and a ListenBrainz import smoke test using one slice of real listening data. A full-year backtest, trained model, and dashboard are still to come.
+The repo includes a runnable Python 3.12 baseline, a ListenBrainz import smoke test, a full-year Last.fm 1K backtest for 2008, a "too early to tell" experiment, and a static dashboard that presents the results.
 
 ## Reproduce the demo
 
@@ -343,3 +343,151 @@ abstentions. Small groups (1–9 plays: 8 listeners; 10,000+: 14) are noisy.
   2013), but none affect 2008.
 - **Not tracked by Git:** the raw dataset (`data/raw/`), the converted
   listener-level CSV (`data/private/`) and all outputs (`results/`).
+
+---
+
+## Experiment: "Too early to tell" (March 2008)
+
+The question: among March 2008 leader calls, can we keep only the ones likely to
+hold, and is a simple gap rule as good as a small model?
+
+### Reproduce
+
+```sh
+# needs data/private/lastfm1k_2008.csv from the Last.fm 1K import above (~30 s)
+python3.12 scripts/too_early_to_tell.py data/private/lastfm1k_2008.csv \
+  --year 2008 --month 3 --seed 2008 --test-fraction 0.3 --l2 1.0 \
+  --output results/too_early_march_2008.csv \
+  --report results/too_early_march_2008.json
+```
+
+The CSV holds the comparison rows. The JSON adds the split sizes, model
+coefficients, AUCs and the bootstrap. Both contain aggregates only. The run
+uses the standard library only; I cross-checked the coefficients once against
+scikit-learn's `LogisticRegression(C=1)` and they agreed to four decimals.
+
+### Method
+
+- **Labels:** the script uses the same rules as `monthly_leader.py`. The 32
+  listeners tied at year-end are excluded. Of the remaining **802 eligible
+  listeners**, 185 abstain because they have no plays yet and 16 because of a
+  tied leader, leaving **601 March calls, 265 correct**. The script stops if
+  its per-listener labels ever stop matching `monthly_leader.py`. Each call is
+  labelled 1 if the March leader finished 2008 at #1.
+- **Features:** these use January 1 through March 31 (UTC) only.
+  - `gap_share` = (#1 plays − #2 plays) / all plays
+  - `log1p(total plays)`
+  - `log1p(active UTC days)`
+  - End-of-February leader status, as explicit indicators: `led_prev` (the
+    same artist led), `prev_none` (no plays yet), `prev_tied` (tied for the
+    lead). The reference is "a different artist led."
+  - Among the 601 calls: 374 same, 174 different, 25 tied, 28 none.
+- **Split:** by listener. The 802 eligible listener IDs are sorted and
+  shuffled with `random.Random(2008)`. 30% go to test: 241 listeners, 186
+  calls (no plays 49, tied 6). 70% go to train: 561 listeners, 415 calls.
+- **Model:** logistic regression on standardized features with an L2 penalty
+  of 1.0, fitted with Newton-Raphson on **train calls only**.
+- **Matched comparison (test only):** each method ranks the test calls by its
+  score and keeps the top *k*, with k = round(f × 186) for f = 25/50/75%. Both
+  methods keep exactly the same number of calls. Ranking uses scores only;
+  test labels are used only to count correct calls. Ties break on
+  `listener_id`.
+- **Train-cut-off check:** each method's score cut-off is chosen on the train
+  set and applied unchanged to test. Call counts then differ slightly between
+  methods.
+- **Coverage** = calls kept ÷ all eligible test listeners (241), so no-play
+  and tied listeners stay in the denominator.
+
+### Results (held-out test listeners, n = 241 eligible)
+
+| method | keep | calls | correct | accuracy | coverage | no plays | tied | withheld |
+|---|---|---|---|---|---|---|---|---|
+| baseline (all calls) | 100% | 186 | 86 | 46.2% | 77.2% | 49 | 6 | 0 |
+| gap share | 25% | 46 | 30 | 65.2% | 19.1% | 49 | 6 | 140 |
+| logistic regression | 25% | 46 | 34 | 73.9% | 19.1% | 49 | 6 | 140 |
+| gap share | 50% | 93 | 53 | 57.0% | 38.6% | 49 | 6 | 93 |
+| logistic regression | 50% | 93 | 53 | 57.0% | 38.6% | 49 | 6 | 93 |
+| gap share | 75% | 140 | 71 | 50.7% | 58.1% | 49 | 6 | 46 |
+| logistic regression | 75% | 140 | 71 | 50.7% | 58.1% | 49 | 6 | 46 |
+
+With train-set cut-offs, test results are close to the matched ones:
+
+| keep | gap share | logistic regression |
+|---|---|---|
+| 25% | 31/48 = 64.6% | 35/48 = 72.9% |
+| 50% | 51/87 = 58.6% | 53/95 = 55.8% |
+| 75% | 72/142 = 50.7% | 70/139 = 50.4% |
+
+Test AUC: gap 0.648, logistic regression 0.661. Train AUC: gap 0.703,
+logistic regression 0.651.
+
+A paired bootstrap over test listeners (2,000 resamples, seed 2008) gives the
+logistic-regression-minus-gap accuracy difference at matched *k*:
+
+| keep | mean difference | 95% interval |
+|---|---|---|
+| 25% | +7.1 points | −2.2 to +15.2 |
+| 50% | −0.3 points | −7.5 to +7.5 |
+| 75% | −0.9 points | −6.4 to +4.3 |
+
+Standardized coefficients:
+
+| feature | coefficient |
+|---|---|
+| gap_share | +0.41 |
+| log total plays | +0.23 |
+| log active days | −0.18 |
+| led_prev | +0.05 |
+| prev_none | −0.21 |
+| prev_tied | +0.03 |
+
+**Reading:**
+- Keeping fewer calls clearly helps: going from all calls to the top 25%
+  raises accuracy from 46% to 65–74%. The cost is coverage, which falls from
+  77% to 19% of eligible test listeners.
+- At 50% and 75% the two methods keep almost the same calls and score
+  identically.
+- At 25% the model is 4 calls ahead (34 vs 30 of 46), but the bootstrap
+  interval includes zero, so this test set can't tell the two methods apart.
+- The gap share alone carries most of the signal.
+
+### Limitations
+
+- **Small test set** (186 calls). Differences of a few calls are noise. The
+  results come from one seed and one split; try other `--seed` values before
+  trusting small gaps.
+- **One cohort and one year:** Last.fm 1K, 2008. The dataset caveats above all
+  apply.
+- No hyperparameter search. L2 = 1.0 and the 70/30 split were fixed in
+  advance.
+
+## Dashboard
+
+`web/` is a static React + TypeScript + Vite page that answers "How early can
+you call someone's top artist?" from the 2008 backtest. It reads exactly one
+file, `reports/lastfm1k-2008.v1.json`: versioned aggregate counts, with no
+listener IDs or raw plays. Nothing listener-level ends up in the bundle.
+
+Rebuild the report from the backtest outputs under `results/` (this needs the
+Last.fm and experiment steps above). The output is byte-for-byte reproducible,
+and the script exits non-zero if any count check fails:
+
+```bash
+python3.12 scripts/build_reports.py
+```
+
+Run the page:
+
+```bash
+cd web
+npm install
+npm run dev        # http://localhost:5173
+npm test           # data checks: four stops, 241 dots, transition cap
+npm run build      # type-check + production bundle in web/dist
+npm run preview    # serve the production bundle at http://localhost:4173
+```
+
+Deployment: `vercel.json` at the repo root builds `web/` and serves `web/dist`.
+The build imports `../reports/`, so the whole repo must be available at build
+time. That's Vercel's default.
+

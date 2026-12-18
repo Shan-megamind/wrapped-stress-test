@@ -45,3 +45,6 @@ Streaming_History*.json
 
 # --- OS noise ---
 .DS_Store
+
+# --- Local Claude Code settings ---
+.claude/settings.local.json

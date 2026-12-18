@@ -1,0 +1,561 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "name": "Last.fm 1K",
+    "year": 2008,
+    "timezone": "UTC",
+    "source": "https://zenodo.org/records/6090214",
+    "license": "non-commercial use (Last.fm)"
+  },
+  "inputs_sha256": {
+    "import_summary": "d1c267acf813c8c48b3fc76f68169ab21dfc9e67f5c8e28d39a271bef52b3b98",
+    "monthly": "2ebd4a7b638e3e9b719001360a1740ce1e573cc3b8025cd4b4e0200d25101db1",
+    "march_by_plays": "2099dc50abe5dea61b165ffeb67ffe166ac632b67a0d35118b95558e3e05e1e2",
+    "too_early": "e104e7f18469a1599bfe5642853898cde5877e9d1c546b3ea6d95d3d1dcae61d"
+  },
+  "cohort": {
+    "plays_2008": 5929147,
+    "listeners_with_plays": 834,
+    "listeners_q1_and_q4": 563,
+    "year_end_ties_excluded": 32,
+    "eligible": 802,
+    "mbid_share_pct": 96.68
+  },
+  "headline": {
+    "month": "2008-03",
+    "calls": 601,
+    "correct": 265,
+    "eligible": 802,
+    "accuracy_pct": 44.1,
+    "accuracy_ci95": [
+      40.2,
+      48.1
+    ]
+  },
+  "monthly": [
+    {
+      "month": "2008-01",
+      "eligible": 802,
+      "calls": 514,
+      "correct": 142,
+      "abstentions": 288,
+      "accuracy_pct": 27.6,
+      "accuracy_ci95": [
+        23.9,
+        31.6
+      ]
+    },
+    {
+      "month": "2008-02",
+      "eligible": 802,
+      "calls": 555,
+      "correct": 189,
+      "abstentions": 247,
+      "accuracy_pct": 34.1,
+      "accuracy_ci95": [
+        30.2,
+        38.1
+      ]
+    },
+    {
+      "month": "2008-03",
+      "eligible": 802,
+      "calls": 601,
+      "correct": 265,
+      "abstentions": 201,
+      "accuracy_pct": 44.1,
+      "accuracy_ci95": [
+        40.2,
+        48.1
+      ]
+    },
+    {
+      "month": "2008-04",
+      "eligible": 802,
+      "calls": 626,
+      "correct": 320,
+      "abstentions": 176,
+      "accuracy_pct": 51.1,
+      "accuracy_ci95": [
+        47.2,
+        55.0
+      ]
+    },
+    {
+      "month": "2008-05",
+      "eligible": 802,
+      "calls": 651,
+      "correct": 375,
+      "abstentions": 151,
+      "accuracy_pct": 57.6,
+      "accuracy_ci95": [
+        53.8,
+        61.3
+      ]
+    },
+    {
+      "month": "2008-06",
+      "eligible": 802,
+      "calls": 671,
+      "correct": 444,
+      "abstentions": 131,
+      "accuracy_pct": 66.2,
+      "accuracy_ci95": [
+        62.5,
+        69.6
+      ]
+    },
+    {
+      "month": "2008-07",
+      "eligible": 802,
+      "calls": 697,
+      "correct": 486,
+      "abstentions": 105,
+      "accuracy_pct": 69.7,
+      "accuracy_ci95": [
+        66.2,
+        73.0
+      ]
+    },
+    {
+      "month": "2008-08",
+      "eligible": 802,
+      "calls": 710,
+      "correct": 524,
+      "abstentions": 92,
+      "accuracy_pct": 73.8,
+      "accuracy_ci95": [
+        70.4,
+        76.9
+      ]
+    },
+    {
+      "month": "2008-09",
+      "eligible": 802,
+      "calls": 735,
+      "correct": 576,
+      "abstentions": 67,
+      "accuracy_pct": 78.4,
+      "accuracy_ci95": [
+        75.2,
+        81.2
+      ]
+    },
+    {
+      "month": "2008-10",
+      "eligible": 802,
+      "calls": 763,
+      "correct": 630,
+      "abstentions": 39,
+      "accuracy_pct": 82.6,
+      "accuracy_ci95": [
+        79.7,
+        85.1
+      ]
+    },
+    {
+      "month": "2008-11",
+      "eligible": 802,
+      "calls": 776,
+      "correct": 701,
+      "abstentions": 26,
+      "accuracy_pct": 90.3,
+      "accuracy_ci95": [
+        88.1,
+        92.2
+      ]
+    },
+    {
+      "month": "2008-12",
+      "eligible": 802,
+      "calls": 802,
+      "correct": 802,
+      "abstentions": 0,
+      "accuracy_pct": 100.0,
+      "accuracy_ci95": [
+        99.5,
+        100.0
+      ]
+    }
+  ],
+  "march_by_plays": [
+    {
+      "plays_through_march": "0",
+      "eligible": 185,
+      "calls": 0,
+      "correct": 0,
+      "no_plays": 185,
+      "tied": 0,
+      "accuracy_pct": null,
+      "coverage_pct": 0.0
+    },
+    {
+      "plays_through_march": "1-9",
+      "eligible": 8,
+      "calls": 7,
+      "correct": 3,
+      "no_plays": 0,
+      "tied": 1,
+      "accuracy_pct": 42.9,
+      "coverage_pct": 87.5
+    },
+    {
+      "plays_through_march": "10-99",
+      "eligible": 39,
+      "calls": 34,
+      "correct": 14,
+      "no_plays": 0,
+      "tied": 5,
+      "accuracy_pct": 41.2,
+      "coverage_pct": 87.2
+    },
+    {
+      "plays_through_march": "100-999",
+      "eligible": 199,
+      "calls": 194,
+      "correct": 89,
+      "no_plays": 0,
+      "tied": 5,
+      "accuracy_pct": 45.9,
+      "coverage_pct": 97.5
+    },
+    {
+      "plays_through_march": "1,000-9,999",
+      "eligible": 357,
+      "calls": 352,
+      "correct": 153,
+      "no_plays": 0,
+      "tied": 5,
+      "accuracy_pct": 43.5,
+      "coverage_pct": 98.6
+    },
+    {
+      "plays_through_march": "10,000+",
+      "eligible": 14,
+      "calls": 14,
+      "correct": 6,
+      "no_plays": 0,
+      "tied": 0,
+      "accuracy_pct": 42.9,
+      "coverage_pct": 100.0
+    },
+    {
+      "plays_through_march": "all eligible",
+      "eligible": 802,
+      "calls": 601,
+      "correct": 265,
+      "no_plays": 185,
+      "tied": 16,
+      "accuracy_pct": 44.1,
+      "coverage_pct": 74.9
+    }
+  ],
+  "held_out": {
+    "seed": 2008,
+    "test_fraction": 0.3,
+    "train": {
+      "listeners": 561,
+      "calls": 415,
+      "correct": 179,
+      "no_plays": 136,
+      "tied": 10
+    },
+    "test": {
+      "listeners": 241,
+      "calls": 186,
+      "correct": 86,
+      "no_plays": 49,
+      "tied": 6
+    },
+    "stops": [
+      {
+        "key": "all",
+        "label": "All available calls",
+        "keep_target": "100%",
+        "eligible": 241,
+        "available_calls": 186,
+        "calls": 186,
+        "correct": 86,
+        "groups": {
+          "stayed": 86,
+          "lost": 100,
+          "waited": 0,
+          "tied": 6,
+          "no_plays": 49
+        },
+        "accuracy_pct": 46.2,
+        "coverage_pct": 77.2,
+        "accuracy_ci95": [
+          39.2,
+          53.4
+        ],
+        "smallest_lead_share": 0.000339
+      },
+      {
+        "key": "top75",
+        "label": "Top 75%",
+        "keep_target": "75%",
+        "eligible": 241,
+        "available_calls": 186,
+        "calls": 140,
+        "correct": 71,
+        "groups": {
+          "stayed": 71,
+          "lost": 69,
+          "waited": 46,
+          "tied": 6,
+          "no_plays": 49
+        },
+        "accuracy_pct": 50.7,
+        "coverage_pct": 58.1,
+        "accuracy_ci95": [
+          42.5,
+          58.9
+        ],
+        "smallest_lead_share": 0.008032
+      },
+      {
+        "key": "top50",
+        "label": "Top 50%",
+        "keep_target": "50%",
+        "eligible": 241,
+        "available_calls": 186,
+        "calls": 93,
+        "correct": 53,
+        "groups": {
+          "stayed": 53,
+          "lost": 40,
+          "waited": 93,
+          "tied": 6,
+          "no_plays": 49
+        },
+        "accuracy_pct": 57.0,
+        "coverage_pct": 38.6,
+        "accuracy_ci95": [
+          46.8,
+          66.6
+        ],
+        "smallest_lead_share": 0.020273
+      },
+      {
+        "key": "top25",
+        "label": "Top 25%",
+        "keep_target": "25%",
+        "eligible": 241,
+        "available_calls": 186,
+        "calls": 46,
+        "correct": 30,
+        "groups": {
+          "stayed": 30,
+          "lost": 16,
+          "waited": 140,
+          "tied": 6,
+          "no_plays": 49
+        },
+        "accuracy_pct": 65.2,
+        "coverage_pct": 19.1,
+        "accuracy_ci95": [
+          50.8,
+          77.3
+        ],
+        "smallest_lead_share": 0.063819
+      }
+    ]
+  },
+  "model_comparison": {
+    "features": [
+      "gap_share",
+      "log_total_plays",
+      "log_active_days",
+      "led_prev",
+      "prev_none",
+      "prev_tied"
+    ],
+    "standardised_coefficients": {
+      "gap_share": 0.410939,
+      "log_total_plays": 0.225777,
+      "log_active_days": -0.183162,
+      "led_prev": 0.046357,
+      "prev_none": -0.214197,
+      "prev_tied": 0.027236
+    },
+    "l2": 1.0,
+    "test_auc": {
+      "gap": 0.6477906976744187,
+      "logreg": 0.6612209302325581
+    },
+    "train_auc": {
+      "gap": 0.7026796704857494,
+      "logreg": 0.6506249408199981
+    },
+    "bootstrap_logreg_minus_gap": {
+      "resamples": 2000,
+      "seed": 2008,
+      "by_keep_target": {
+        "25%": {
+          "mean_diff_pts": 7.1,
+          "ci95_pts": [
+            -2.2,
+            15.2
+          ]
+        },
+        "50%": {
+          "mean_diff_pts": -0.3,
+          "ci95_pts": [
+            -7.5,
+            7.5
+          ]
+        },
+        "75%": {
+          "mean_diff_pts": -0.9,
+          "ci95_pts": [
+            -6.4,
+            4.3
+          ]
+        }
+      }
+    },
+    "rows": [
+      {
+        "split": "test",
+        "method": "baseline (all calls)",
+        "keep_target": "100%",
+        "calls_made": 186,
+        "correct_calls": 86,
+        "accuracy_pct": 46.2,
+        "coverage_pct": 77.2,
+        "withheld_low_score": 0
+      },
+      {
+        "split": "test",
+        "method": "gap",
+        "keep_target": "25%",
+        "calls_made": 46,
+        "correct_calls": 30,
+        "accuracy_pct": 65.2,
+        "coverage_pct": 19.1,
+        "withheld_low_score": 140
+      },
+      {
+        "split": "test",
+        "method": "logreg",
+        "keep_target": "25%",
+        "calls_made": 46,
+        "correct_calls": 34,
+        "accuracy_pct": 73.9,
+        "coverage_pct": 19.1,
+        "withheld_low_score": 140
+      },
+      {
+        "split": "test",
+        "method": "gap",
+        "keep_target": "50%",
+        "calls_made": 93,
+        "correct_calls": 53,
+        "accuracy_pct": 57.0,
+        "coverage_pct": 38.6,
+        "withheld_low_score": 93
+      },
+      {
+        "split": "test",
+        "method": "logreg",
+        "keep_target": "50%",
+        "calls_made": 93,
+        "correct_calls": 53,
+        "accuracy_pct": 57.0,
+        "coverage_pct": 38.6,
+        "withheld_low_score": 93
+      },
+      {
+        "split": "test",
+        "method": "gap",
+        "keep_target": "75%",
+        "calls_made": 140,
+        "correct_calls": 71,
+        "accuracy_pct": 50.7,
+        "coverage_pct": 58.1,
+        "withheld_low_score": 46
+      },
+      {
+        "split": "test",
+        "method": "logreg",
+        "keep_target": "75%",
+        "calls_made": 140,
+        "correct_calls": 71,
+        "accuracy_pct": 50.7,
+        "coverage_pct": 58.1,
+        "withheld_low_score": 46
+      },
+      {
+        "split": "test (train cut-offs)",
+        "method": "baseline (all calls)",
+        "keep_target": "100%",
+        "calls_made": 186,
+        "correct_calls": 86,
+        "accuracy_pct": 46.2,
+        "coverage_pct": 77.2,
+        "withheld_low_score": 0
+      },
+      {
+        "split": "test (train cut-offs)",
+        "method": "gap",
+        "keep_target": "25%",
+        "calls_made": 48,
+        "correct_calls": 31,
+        "accuracy_pct": 64.6,
+        "coverage_pct": 19.9,
+        "withheld_low_score": 138
+      },
+      {
+        "split": "test (train cut-offs)",
+        "method": "logreg",
+        "keep_target": "25%",
+        "calls_made": 48,
+        "correct_calls": 35,
+        "accuracy_pct": 72.9,
+        "coverage_pct": 19.9,
+        "withheld_low_score": 138
+      },
+      {
+        "split": "test (train cut-offs)",
+        "method": "gap",
+        "keep_target": "50%",
+        "calls_made": 87,
+        "correct_calls": 51,
+        "accuracy_pct": 58.6,
+        "coverage_pct": 36.1,
+        "withheld_low_score": 99
+      },
+      {
+        "split": "test (train cut-offs)",
+        "method": "logreg",
+        "keep_target": "50%",
+        "calls_made": 95,
+        "correct_calls": 53,
+        "accuracy_pct": 55.8,
+        "coverage_pct": 39.4,
+        "withheld_low_score": 91
+      },
+      {
+        "split": "test (train cut-offs)",
+        "method": "gap",
+        "keep_target": "75%",
+        "calls_made": 142,
+        "correct_calls": 72,
+        "accuracy_pct": 50.7,
+        "coverage_pct": 58.9,
+        "withheld_low_score": 44
+      },
+      {
+        "split": "test (train cut-offs)",
+        "method": "logreg",
+        "keep_target": "75%",
+        "calls_made": 139,
+        "correct_calls": 70,
+        "accuracy_pct": 50.4,
+        "coverage_pct": 57.7,
+        "withheld_low_score": 47
+      }
+    ]
+  }
+}
